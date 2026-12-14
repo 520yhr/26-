@@ -737,10 +737,16 @@ const WEEK16_PRACTICE = {
 Object.keys(WEEK16_PRACTICE).forEach(k => {
   if(!CLASS_DATA[k]) return;
   
-  // 1. 剔除这两个班原课表中包含第16周的理论课程（彻底清除，避免残留）
+  // 1. 剔除这两个班原课表中包含第16周的理论课程（保留周四上午 1-4 节）
   CLASS_DATA[k].courses = CLASS_DATA[k].courses.filter(c => {
     const weeksSet = parseWeeks(c.w);
-    return !weeksSet.has(16);
+    if (!weeksSet.has(16)) return true; // 不包含16周的课全部保留
+    
+    // 包含16周的课，检查是否为周四(d=4)上午(第1-2节或第3-4节)
+    if (c.d === 4 && (c.s[0] === 1 || c.s[0] === 3)) {
+      return true; // 保留周四上午的课
+    }
+    return false; // 其他包含16周的课剔除
   });
 
   // 2. 将第16周实训课程追加进去
