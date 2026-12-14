@@ -703,6 +703,50 @@ Object.keys(WEEK9_PRACTICE).forEach(k=>{
   WEEK9_PRACTICE[k].forEach(c=>CLASS_DATA[k].courses.push({...c}));
 });
 
+/* ★ 第16周（12/14～12/18）工程测量实训周课表（仅针对道桥2601、建工2601） */
+const WEEK16_PRACTICE = {
+  dq: [
+    {n:'四等水准测量实训',d:3,s:[1,2],w:'16周',p:'新运动场',t:'冉凌'},
+    {n:'四等水准测量实训',d:3,s:[5,6],w:'16周',p:'新运动场',t:'冉凌'},
+    {n:'四等水准测量实训',d:1,s:[7,8],w:'16周',p:'新B205-1',t:'冉凌'},
+    {n:'四等水准测量实训',d:1,s:[9,10],w:'16周',p:'新B104',t:'冉凌'},
+    {n:'四等水准测量实训',d:2,s:[7,8],w:'16周',p:'新B102',t:'冉凌'},
+    {n:'四等水准测量实训',d:2,s:[9,10],w:'16周',p:'新B102',t:'冉凌'},
+    {n:'四等内业计算',d:3,s:[7,8],w:'16周',p:'新运动场',t:'冉凌'},
+    {n:'讲解角度测量原理/全站仪操作/全站仪水平角和水平距离测量方法',d:4,s:[5,6],w:'16周',p:'新B104',t:'冉凌'},
+    {n:'全站仪水平角及水平距离测量实训',d:4,s:[7,8],w:'16周',p:'新B102',t:'冉凌'},
+    {n:'全站仪水平角及水平距离测量实训',d:5,s:[5,6],w:'16周',p:'新B104',t:'冉凌'},
+    {n:'撰写实训总结',d:5,s:[7,8],w:'16周',p:'新B104',t:'冉凌'}
+  ],
+  jg: [
+    {n:'四等水准测量实训',d:3,s:[1,2],w:'16周',p:'新运动场',t:'冉凌'},
+    {n:'四等水准测量实训',d:3,s:[5,6],w:'16周',p:'新运动场',t:'冉凌'},
+    {n:'四等水准测量实训',d:1,s:[7,8],w:'16周',p:'新B205-1',t:'冉凌'},
+    {n:'四等水准测量实训',d:1,s:[9,10],w:'16周',p:'新B104',t:'冉凌'},
+    {n:'四等水准测量实训',d:2,s:[7,8],w:'16周',p:'新B102',t:'冉凌'},
+    {n:'四等水准测量实训',d:2,s:[9,10],w:'16周',p:'新B102',t:'冉凌'},
+    {n:'四等内业计算',d:3,s:[7,8],w:'16周',p:'新运动场',t:'冉凌'},
+    {n:'讲解角度测量原理/全站仪操作/全站仪水平角和水平距离测量方法',d:4,s:[5,6],w:'16周',p:'新B104',t:'冉凌'},
+    {n:'全站仪水平角及水平距离测量实训',d:4,s:[7,8],w:'16周',p:'新B102',t:'冉凌'},
+    {n:'全站仪水平角及水平距离测量实训',d:5,s:[5,6],w:'16周',p:'新B104',t:'冉凌'},
+    {n:'撰写实训总结',d:5,s:[7,8],w:'16周',p:'新B104',t:'冉凌'}
+  ]
+};
+
+// 处理第16周实训替换：仅针对 dq 和 jg
+Object.keys(WEEK16_PRACTICE).forEach(k => {
+  if(!CLASS_DATA[k]) return;
+  
+  // 1. 剔除这两个班原课表中包含第16周的理论课程（彻底清除，避免残留）
+  CLASS_DATA[k].courses = CLASS_DATA[k].courses.filter(c => {
+    const weeksSet = parseWeeks(c.w);
+    return !weeksSet.has(16);
+  });
+
+  // 2. 将第16周实训课程追加进去
+  WEEK16_PRACTICE[k].forEach(c => CLASS_DATA[k].courses.push({...c}));
+});
+
 /* ★ 第9周 周二 认识实习 调课：原第7-8节 → 第9-10节（教室新B205-1 不变） */
 const ADJUST_OUT=[
   {key:'dq',week:9,day:2,sections:[[7,8]],
@@ -716,7 +760,8 @@ function adjustOutOf(key,week,day,s1,s2){
 
 /* ★ 按周显示的调课提示 */
 const WEEK_NOTICES=[
-  {week:9,text:'调课：第9周周二「认识实习 · 行业专家线上讲座；学长成才经验分享」由第7-8节调至第9-10节，教室不变（新校区 B205-1）。'}
+  {week:9,text:'调课：第9周周二「认识实习 · 行业专家线上讲座；学长成才经验分享」由第7-8节调至第9-10节，教室不变（新校区 B205-1）。'},
+  {week:16,text:'第16周（12/14-12/18）为《工程测量》专周实训，具体安排请查看课表。'}
 ];
 
 const colorDefs=[
@@ -735,7 +780,10 @@ const colorDefs=[
 ['铁道概论（含城轨）','#F9FBE7','#827717'],['电工技术','#ECEFF1','#455A64'],
 ['电工电子技术','#E8EAF6','#3949AB'],['大学英语Ⅰ','#E3F2FD','#1E88E5'],
 ['新能源发电技术','#E8F5E9','#43A047'],['机械工程基础','#EFEBE9','#6D4C41'],
-['机械制图（含CAD）','#F3E5F5','#7B1FA2']
+['机械制图（含CAD）','#F3E5F5','#7B1FA2'],
+['四等水准测量实训','#E0F2F1','#00796B'],
+['四等内业计算','#E0F2F1','#00796B'],
+['全站仪水平角及水平距离测量实训','#E0F2F1','#00796B']
 ];
 
 const sections=[
@@ -851,6 +899,7 @@ function render(){
       if(currentWeek===todayWeek&&d===todayDay)td.style.background='#fff9c4';
 
       let origHits=courses.filter(c=>c.d===d&&c.s[0]===sec.start&&c.s[1]===sec.end&&c.weeksSet.has(currentWeek));
+
       if(currentWeek===MAKEUP_TO_WEEK&&d===MAKEUP_TO_DAY){
         const makeup=courses.filter(c=>c.d===MAKEUP_FROM_DAY&&c.s[0]===sec.start&&c.s[1]===sec.end&&c.weeksSet.has(MAKEUP_FROM_WEEK));
         makeup.forEach(c=>{origHits.push({...c,_makeup:true,note:BUKE_NOTE});});
